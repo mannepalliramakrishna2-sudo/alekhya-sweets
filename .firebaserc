@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "alekhya-sweets-website"
+  },
+  "targets": {
+    "alekhya-sweets-website": {
+      "hosting": {
+        "live": [
+          "alekhya-sweets-website"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

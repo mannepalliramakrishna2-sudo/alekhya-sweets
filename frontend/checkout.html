@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Alekhya Ghee Sweets & Bakery</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><span>🔒 Secure Checkout</span><span>📞 085550 86222</span><span>⏰ Open: 7 AM – 10 PM</span></div>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">🪔</div><div class="logo-text"><span class="logo-name">Alekhya</span><span class="logo-sub">Ghee Sweets & Bakery</span></div></a>
+    <div style="display:flex;align-items:center;gap:16px;font-size:13px;color:var(--text-muted);">
+      <span style="color:var(--gold-dark);font-weight:700;">1. Cart</span>
+      <span>›</span>
+      <span style="color:var(--brown);font-weight:800;">2. Checkout</span>
+      <span>›</span>
+      <span>3. Confirm</span>
+    </div>
+    <a href="cart.html" class="icon-btn">🛒<span class="cart-badge" id="cartCount">0</span></a>
+  </div>
+</header>
+
+<div class="checkout-layout">
+  <!-- LEFT: ADDRESS + PAYMENT -->
+  <div>
+    <!-- DELIVERY ADDRESS -->
+    <div class="checkout-section">
+      <h2>📍 Delivery Address</h2>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="delName" placeholder="Ravi Kumar"></div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" id="delPhone" placeholder="085550 86222"></div>
+      </div>
+      <div class="form-group"><label>Email Address *</label><input type="email" id="delEmail" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Address Line 1 *</label><input type="text" id="delAddr1" placeholder="House/Flat No., Street Name"></div>
+      <div class="form-group"><label>Address Line 2</label><input type="text" id="delAddr2" placeholder="Landmark, Area"></div>
+      <div class="form-row">
+        <div class="form-group"><label>City *</label><input type="text" id="delCity" placeholder="Nellore" value="Nellore"></div>
+        <div class="form-group"><label>Pincode *</label><input type="text" id="delPin" placeholder="524001"></div>
+      </div>
+      <div class="form-group"><label>Delivery Instructions</label><textarea id="delNote" placeholder="e.g. Leave at door, Call before delivery..."></textarea></div>
+    </div>
+
+    <!-- PAYMENT METHOD -->
+    <div class="checkout-section">
+      <h2>💳 Payment Method</h2>
+      <div class="payment-methods">
+        <div class="payment-method active" onclick="selectPayment('upi',this)">
+          <div class="pm-icon">📱</div>
+          <div class="pm-label">UPI / GPay</div>
+        </div>
+        <div class="payment-method" onclick="selectPayment('card',this)">
+          <div class="pm-icon">💳</div>
+          <div class="pm-label">Card</div>
+        </div>
+        <div class="payment-method" onclick="selectPayment('netbanking',this)">
+          <div class="pm-icon">🏦</div>
+          <div class="pm-label">Net Banking</div>
+        </div>
+        <div class="payment-method" onclick="selectPayment('cod',this)">
+          <div class="pm-icon">💵</div>
+          <div class="pm-label">Cash on Delivery</div>
+        </div>
+      </div>
+
+      <!-- UPI -->
+      <div class="upi-input show" id="upiSection">
+        <div class="form-group"><label>UPI ID</label><input type="text" id="upiId" placeholder="yourname@upi or 9876543210@paytm"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Paytm_Logo_%28standalone%29.svg/200px-Paytm_Logo_%28standalone%29.svg.png" alt="Paytm" style="height:28px;object-fit:contain;opacity:.7;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/200px-Google_Pay_Logo.svg.png" alt="GPay" style="height:28px;object-fit:contain;opacity:.7;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/PhonePe_Logo.svg/200px-PhonePe_Logo.svg.png" alt="PhonePe" style="height:28px;object-fit:contain;opacity:.7;">
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div class="card-form" id="cardSection">
+        <div class="form-group"><label>Card Number</label><input type="text" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Expiry</label><input type="text" id="cardExp" placeholder="MM/YY" maxlength="5"></div>
+          <div class="form-group"><label>CVV</label><input type="password" id="cardCvv" placeholder="•••" maxlength="3"></div>
+        </div>
+        <div class="form-group"><label>Name on Card</label><input type="text" id="cardName" placeholder="RAVI KUMAR"></div>
+      </div>
+
+      <!-- NET BANKING -->
+      <div class="card-form" id="netbankingSection">
+        <div class="form-group"><label>Select Bank</label>
+          <select><option>State Bank of India</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Mahindra Bank</option><option>Andhra Bank</option><option>Other</option></select>
+        </div>
+      </div>
+
+      <!-- COD -->
+      <div class="card-form" id="codSection">
+        <div style="background:var(--cream-dark);border:1.5px solid var(--border);border-radius:12px;padding:16px;font-size:14px;color:var(--text-muted);line-height:1.7;">
+          💵 <strong style="color:var(--brown);">Cash on Delivery</strong> — Pay in cash when your order is delivered.<br>
+          Extra ₹30 COD handling fee applies. Our delivery partner will collect the payment.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div class="order-review">
+    <h3>Order Summary</h3>
+    <div id="orderItemsList"></div>
+    <div style="border-top:1px solid var(--border-light);margin-top:14px;padding-top:14px;">
+      <div class="summary-row"><span style="font-size:14px;color:var(--text-muted);">Subtotal</span><span style="font-weight:700;">₹<span id="chkSubtotal">0</span></span></div>
+      <div class="summary-row"><span style="font-size:14px;color:var(--text-muted);">Delivery</span><span id="chkDelivery" style="font-weight:700;color:var(--green);">FREE</span></div>
+      <div class="summary-row" id="chkDiscountRow" style="display:none;"><span style="font-size:14px;color:var(--green);">Discount</span><span style="font-weight:700;color:var(--green);">−₹<span id="chkDiscount">0</span></span></div>
+      <div id="chkCodRow" style="display:none;" class="summary-row"><span style="font-size:14px;color:var(--text-muted);">COD Fee</span><span style="font-weight:700;">₹30</span></div>
+      <div style="display:flex;justify-content:space-between;border-top:1.5px solid var(--border);padding-top:14px;margin-top:8px;">
+        <span style="font-size:16px;font-weight:800;color:var(--brown);">Total</span>
+        <span style="font-size:22px;font-weight:800;color:var(--brown);font-family:'Playfair Display',serif;">₹<span id="chkTotal">0</span></span>
+      </div>
+    </div>
+    <div style="background:var(--green-light);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--green);font-weight:700;margin-top:12px;">🔒 Safe & Secure Payment</div>
+    <button class="place-order-btn" onclick="placeOrder()">✓ Place Order</button>
+    <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--text-muted);">By placing order you agree to our <a href="#" style="color:var(--gold-dark);">Terms & Conditions</a></div>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="js/firebase-auth.js"></script>
+<script>
+let selectedPayment = 'upi';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const user = getUser();
+  if (!user) { window.location.href = 'login.html?redirect=checkout.html'; return; }
+  // Pre-fill user info
+  if (document.getElementById('delName')) document.getElementById('delName').value = user.name || '';
+  if (document.getElementById('delEmail')) document.getElementById('delEmail').value = user.email || '';
+  if (document.getElementById('delPhone')) document.getElementById('delPhone').value = user.phone || '';
+  updateHeaderCounts();
+  renderOrderSummary();
+});
+
+function renderOrderSummary() {
+  const cart = getCart();
+  if (!cart.length) { window.location.href = 'cart.html'; return; }
+  const sub = cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  const delivery = parseInt(localStorage.getItem('alekhya_delivery')||'0');
+  const discount = parseInt(localStorage.getItem('alekhya_discount')||'0');
+  const codFee = selectedPayment==='cod' ? 30 : 0;
+  const total = sub + delivery - discount + codFee;
+
+  document.getElementById('orderItemsList').innerHTML = cart.map(i=>`
+    <div class="order-item-mini">
+      <img src="${i.image}" onerror="this.src='${i.fallback}'" alt="${i.name}">
+      <div><div class="oi-name">${i.name} × ${i.qty}</div><div style="font-size:11px;color:var(--text-light);">${i.weight||''}</div></div>
+      <div class="oi-price">₹${i.price*i.qty}</div>
+    </div>`).join('');
+  document.getElementById('chkSubtotal').textContent = sub;
+  document.getElementById('chkDelivery').textContent = delivery===0 ? 'FREE' : '₹'+delivery;
+  document.getElementById('chkDelivery').style.color = delivery===0 ? 'var(--green)' : 'var(--brown)';
+  if (discount > 0) { document.getElementById('chkDiscountRow').style.display='flex'; document.getElementById('chkDiscount').textContent=discount; }
+  document.getElementById('chkCodRow').style.display = codFee ? 'flex' : 'none';
+  document.getElementById('chkTotal').textContent = total;
+}
+
+function selectPayment(type, el) {
+  selectedPayment = type;
+  document.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('active'));
+  el.classList.add('active');
+  ['upiSection','cardSection','netbankingSection','codSection'].forEach(id=>{ const el=document.getElementById(id); if(el){el.classList.remove('show');el.style.display='none';}});
+  const map = {upi:'upiSection',card:'cardSection',netbanking:'netbankingSection',cod:'codSection'};
+  const sec = document.getElementById(map[type]);
+  if (sec) { sec.style.display='block'; sec.classList.add('show'); }
+  renderOrderSummary();
+}
+
+// Initialize all sections hidden except UPI
+document.addEventListener('DOMContentLoaded',()=>{
+  ['cardSection','netbankingSection','codSection'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.display='none';}});
+  document.getElementById('upiSection').style.display='block';
+});
+
+function formatCard(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,16);
+  input.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+async function placeOrder() {
+  // Validate address
+  const name = document.getElementById('delName').value.trim();
+  const phone = document.getElementById('delPhone').value.trim();
+  const email = document.getElementById('delEmail').value.trim();
+  const addr1 = document.getElementById('delAddr1').value.trim();
+  const city = document.getElementById('delCity').value.trim();
+  const pin = document.getElementById('delPin').value.trim();
+  if (!name||!phone||!email||!addr1||!city||!pin) { showNotif('Please fill all required fields','error'); return; }
+  if (phone.replace(/\D/g,'').length < 10) { showNotif('Please enter a valid phone number','error'); return; }
+
+  const cart = getCart();
+  const sub = cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  const delivery = parseInt(localStorage.getItem('alekhya_delivery')||'0');
+  const discount = parseInt(localStorage.getItem('alekhya_discount')||'0');
+  const codFee = selectedPayment==='cod' ? 30 : 0;
+  const total = sub + delivery - discount + codFee;
+  const orderId = 'ALK' + Date.now().toString().slice(-8);
+  const user = getUser();
+
+  const order = {
+    orderId, date: new Date().toLocaleString('en-IN'),
+    customer: {
+      name,
+      phone,
+      email,
+      firebaseUid: user ? user.uid || '' : '',
+      provider: user ? user.provider || '' : '',
+      address: addr1 + ', ' + (document.getElementById('delAddr2').value||'') + ', ' + city + ' - ' + pin
+    },
+    items: cart, subtotal: sub, delivery, discount, codFee, total,
+    payment: selectedPayment.toUpperCase(),
+    note: document.getElementById('delNote').value || '',
+    status: 'Confirmed'
+  };
+
+  const btn = document.querySelector('.place-order-btn');
+  btn.textContent = '⏳ Saving order...';
+  btn.disabled = true;
+  let token = '';
+  let notificationResult = null;
+  try {
+    token = window.alekhyaFirebase && user && user.uid ? await alekhyaFirebase.getIdToken() : '';
+    const result = await alekhyaApi.saveOrder(order, token);
+    if (result.order) Object.assign(order, result.order);
+    if (Array.isArray(result.notifications)) {
+      notificationResult = {
+        ok: true,
+        automatic: result.notifications.some(channel => channel.status === 'sent'),
+        notifications: result.notifications
+      };
+    }
+  } catch (err) {
+    console.warn('Firestore order save failed, saving in browser only:', err.message);
+    showNotif('Firestore is offline, order saved in browser for now.', 'error');
+  }
+
+  try {
+    if (user && user.uid) {
+      const profile = {
+        ...user,
+        uid: user.uid,
+        firebaseUid: user.uid,
+        name,
+        email,
+        phone,
+        address: order.customer.address,
+        lastOrderAt: true
+      };
+      const result = await alekhyaApi.saveCustomerProfile(profile, token);
+      localStorage.setItem('alekhya_user', JSON.stringify({ ...profile, ...(result.customer || {}) }));
+    }
+  } catch (err) {
+    console.warn('Customer profile update failed:', err.message);
+  }
+
+  try {
+    if (!notificationResult) notificationResult = await alekhyaApi.notifyOrder(order, token);
+  } catch (err) {
+    console.warn('Order notification preparation failed:', err.message);
+    notificationResult = { ok: false, automatic: false, notifications: [], error: err.message };
+  }
+  saveOrderNotificationState(order, notificationResult);
+
+  // Save order
+  const orders = JSON.parse(localStorage.getItem('alekhya_orders')||'[]');
+  orders.unshift(order);
+  localStorage.setItem('alekhya_orders', JSON.stringify(orders));
+  localStorage.setItem('alekhya_last_order', JSON.stringify(order));
+
+  // Send WhatsApp message
+  sendWhatsApp(order);
+
+  // Clear cart
+  saveCart([]);
+  localStorage.removeItem('alekhya_discount');
+  localStorage.removeItem('alekhya_delivery');
+  localStorage.removeItem('alekhya_promo');
+
+  // Simulate payment processing
+  btn.textContent = '⏳ Processing...';
+  setTimeout(() => { window.location.href = 'success.html'; }, selectedPayment==='cod' ? 800 : 1500);
+}
+
+function sendWhatsApp(order) {
+  const storeUrl = storeWhatsappUrl(orderWhatsAppMessage(order, 'store'));
+  const customerUrl = whatsappUrl(order.customer.phone, orderWhatsAppMessage(order, 'customer'));
+  const customerEmailUrl = mailtoUrl(order.customer.email, orderEmailSubject(order), orderEmailBody(order));
+  localStorage.setItem('alekhya_store_whatsapp_url', storeUrl);
+  localStorage.setItem('alekhya_customer_whatsapp_url', customerUrl);
+  localStorage.setItem('alekhya_customer_email_url', customerEmailUrl);
+  window.open(storeUrl, '_blank');
+}
+
+function saveOrderNotificationState(order, result) {
+  const notifications = Array.isArray(result && result.notifications) ? result.notifications : [];
+  localStorage.setItem('alekhya_order_notification', JSON.stringify({
+    orderId: order.orderId,
+    automatic: Boolean(result && result.automatic),
+    sent: notifications.filter(channel => channel.status === 'sent').map(channel => channel.channel),
+    skipped: notifications.filter(channel => channel.status === 'skipped').map(channel => channel.channel),
+    failed: notifications.filter(channel => channel.status === 'failed').map(channel => channel.channel),
+    error: result && result.error ? result.error : '',
+    savedAt: new Date().toISOString()
+  }));
+}
+</script>
+</body>
+</html>

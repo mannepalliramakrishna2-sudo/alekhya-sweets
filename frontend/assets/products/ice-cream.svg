@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Ice cream scoops">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fdf4ff"/>
+      <stop offset="1" stop-color="#dff7ff"/>
+    </linearGradient>
+    <linearGradient id="cone" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#d79537"/>
+      <stop offset="1" stop-color="#9f571d"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#3d1f0a" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect width="900" height="650" fill="url(#bg)"/>
+  <circle cx="150" cy="115" r="58" fill="#ffe0ec"/>
+  <circle cx="760" cy="110" r="88" fill="#fff2b8"/>
+  <circle cx="760" cy="500" r="70" fill="#c7f0ff"/>
+  <g filter="url(#shadow)">
+    <path d="M350 295h200L470 560c-12 39-68 39-80 0z" fill="url(#cone)"/>
+    <path d="M372 335h155M361 375h177M350 415h196M405 303l91 183M501 303l-91 183" stroke="#71350f" stroke-width="8" stroke-linecap="round" opacity=".32"/>
+    <circle cx="380" cy="265" r="92" fill="#fff2c4"/>
+    <circle cx="478" cy="248" r="102" fill="#f7b6ce"/>
+    <circle cx="548" cy="303" r="86" fill="#8fd6ff"/>
+    <path d="M282 310c40 36 268 47 347-6 10 49-38 83-165 86-127 2-196-29-182-80z" fill="#fff" opacity=".82"/>
+    <circle cx="439" cy="185" r="14" fill="#b34c67"/>
+    <rect x="432" y="136" width="16" height="60" rx="8" fill="#6b3a1f" transform="rotate(18 440 166)"/>
+  </g>
+</svg>

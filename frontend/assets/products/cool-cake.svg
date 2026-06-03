@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Cool cake slice">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff5f5"/>
+      <stop offset="1" stop-color="#f0ecff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#3d1f0a" flood-opacity=".2"/>
+    </filter>
+  </defs>
+  <rect width="900" height="650" fill="url(#bg)"/>
+  <circle cx="150" cy="130" r="70" fill="#ffe0ec"/>
+  <circle cx="735" cy="480" r="105" fill="#dff7ff"/>
+  <g filter="url(#shadow)">
+    <path d="M260 250l395-95 25 300-420 95z" fill="#5a2d18"/>
+    <path d="M260 250l395-95-142-78-360 83z" fill="#8b3f2b"/>
+    <path d="M260 330l406-94 5 58-411 95z" fill="#fff"/>
+    <path d="M260 430l414-94 5 58-419 96z" fill="#f5d98b"/>
+    <path d="M153 160l107 90v300l-107-95z" fill="#6b3a1f"/>
+    <path d="M153 160l360-83 142 78-395 95z" fill="#7a3428"/>
+    <path d="M193 179c92 35 196-85 302-28" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".85" fill="none"/>
+    <circle cx="420" cy="104" r="20" fill="#b33a3a"/>
+    <path d="M407 115c10-26 35-40 70-36" stroke="#2d6a3f" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="470" cy="560" rx="250" ry="35" fill="#3d1f0a" opacity=".12"/>
+  </g>
+</svg>

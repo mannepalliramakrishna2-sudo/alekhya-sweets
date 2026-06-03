@@ -1,0 +1,206 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // customers/{uid}
+    //   uid, firebaseUid, name, email, phone, address, provider,
+    //   emailVerified, updatedAt, lastOrderAt. Contains PII, so only
+    //   the signed-in owner can read/write.
+    //
+    // orders/{orderId}
+    //   orderId, date, customer, items, subtotal, delivery, discount, codFee,
+    //   total, payment, note, status, createdAt, updatedAt. Contains PII and
+    //   delivery address, so only the matching signed-in customer can create/read.
+    //
+    // contactMessages/{autoId}
+    //   name, phone, email, subject, message, status, createdAt. Public create
+    //   for the contact form; no public reads.
+    // ===============================================================
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function sameEmail(email) {
+      return signedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email == email;
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 254
+        && email.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$');
+    }
+
+    function isStringBetween(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    function isNonNegativeMoney(value) {
+      return value is number && value >= 0 && value <= 1000000;
+    }
+
+    function isCurrentTimestamp(value) {
+      return value is timestamp && value == request.time;
+    }
+
+    function isCustomerId(customerId) {
+      return signedIn()
+        && (customerId == request.auth.uid || customerId == request.auth.token.email);
+    }
+
+    function isValidCustomer(data) {
+      return data.keys().hasOnly([
+          'uid',
+          'firebaseUid',
+          'name',
+          'email',
+          'phone',
+          'address',
+          'provider',
+          'emailVerified',
+          'updatedAt',
+          'lastOrderAt'
+        ])
+        && data.keys().hasAll(['uid', 'firebaseUid', 'name', 'email', 'updatedAt'])
+        && data.uid == request.auth.uid
+        && data.firebaseUid == request.auth.uid
+        && isStringBetween(data.name, 1, 80)
+        && isValidEmail(data.email)
+        && sameEmail(data.email)
+        && (!('phone' in data) || isStringBetween(data.phone, 0, 30))
+        && (!('address' in data) || isStringBetween(data.address, 0, 300))
+        && (!('provider' in data) || isStringBetween(data.provider, 0, 40))
+        && (!('emailVerified' in data) || data.emailVerified is bool)
+        && isCurrentTimestamp(data.updatedAt)
+        && (!('lastOrderAt' in data) || isCurrentTimestamp(data.lastOrderAt));
+    }
+
+    function isValidOrderCustomer(customer) {
+      return customer is map
+        && customer.keys().hasOnly([
+          'name',
+          'phone',
+          'email',
+          'firebaseUid',
+          'provider',
+          'address'
+        ])
+        && customer.keys().hasAll(['name', 'phone', 'email', 'firebaseUid', 'address'])
+        && isStringBetween(customer.name, 1, 80)
+        && isStringBetween(customer.phone, 1, 30)
+        && isValidEmail(customer.email)
+        && sameEmail(customer.email)
+        && customer.firebaseUid == request.auth.uid
+        && (!('provider' in customer) || isStringBetween(customer.provider, 0, 40))
+        && isStringBetween(customer.address, 1, 300);
+    }
+
+    function isValidOrder(data, orderId) {
+      return data.keys().hasOnly([
+          'orderId',
+          'date',
+          'customer',
+          'items',
+          'subtotal',
+          'delivery',
+          'discount',
+          'codFee',
+          'total',
+          'payment',
+          'note',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'orderId',
+          'customer',
+          'items',
+          'subtotal',
+          'delivery',
+          'discount',
+          'codFee',
+          'total',
+          'payment',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.orderId == orderId
+        && isStringBetween(data.orderId, 4, 32)
+        && data.orderId.matches('^ALK[0-9]+$')
+        && (!('date' in data) || isStringBetween(data.date, 0, 80))
+        && isValidOrderCustomer(data.customer)
+        && data.items is list
+        && data.items.size() > 0
+        && data.items.size() <= 50
+        && isNonNegativeMoney(data.subtotal)
+        && isNonNegativeMoney(data.delivery)
+        && isNonNegativeMoney(data.discount)
+        && isNonNegativeMoney(data.codFee)
+        && isNonNegativeMoney(data.total)
+        && data.payment in ['UPI', 'CARD', 'NETBANKING', 'COD']
+        && (!('note' in data) || isStringBetween(data.note, 0, 500))
+        && data.status == 'Confirmed'
+        && isCurrentTimestamp(data.createdAt)
+        && isCurrentTimestamp(data.updatedAt);
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasOnly([
+          'name',
+          'phone',
+          'email',
+          'subject',
+          'message',
+          'status',
+          'createdAt'
+        ])
+        && data.keys().hasAll(['name', 'phone', 'email', 'subject', 'message', 'status', 'createdAt'])
+        && isStringBetween(data.name, 1, 80)
+        && isStringBetween(data.phone, 1, 30)
+        && isValidEmail(data.email)
+        && data.subject in [
+          'General Enquiry',
+          'Bulk Order',
+          'Wedding / Event Order',
+          'Custom Gift Box',
+          'Delivery Issue',
+          'Feedback / Complaint',
+          'Other'
+        ]
+        && isStringBetween(data.message, 1, 2000)
+        && data.status == 'New'
+        && isCurrentTimestamp(data.createdAt);
+    }
+
+    match /customers/{customerId} {
+      allow create, update: if isCustomerId(customerId)
+        && isValidCustomer(request.resource.data);
+      allow read: if isCustomerId(customerId)
+        || (signedIn() && sameEmail(resource.data.email));
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow create: if isValidOrder(request.resource.data, orderId);
+      allow read: if sameEmail(resource.data.customer.email);
+      allow update, delete: if false;
+    }
+
+    match /contactMessages/{messageId} {
+      allow create: if isValidContactMessage(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

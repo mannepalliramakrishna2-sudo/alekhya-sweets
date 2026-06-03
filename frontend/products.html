@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop - Alekhya Ghee Sweets & Bakery</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <span>🚚 Free delivery on orders above ₹500</span>
+  <span>📞 085550 86222</span>
+  <span>⏰ Open: 7 AM – 10 PM Daily</span>
+</div>
+<header id="mainHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">🪔</div><div class="logo-text"><span class="logo-name">Alekhya</span><span class="logo-sub">Ghee Sweets & Bakery</span></div></a>
+    <nav>
+      <a href="index.html">Home</a><a href="products.html" class="active">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-wrap"><input type="text" id="searchInput" placeholder="Search sweets, cakes..." onkeyup="searchProducts(this.value)"><span class="search-icon">🔍</span><div class="search-dropdown" id="searchDropdown"></div></div>
+      <a href="cart.html" class="icon-btn cart-btn">🛒<span class="cart-badge" id="cartCount">0</span></a>
+      <a href="wishlist.html" class="icon-btn">❤️<span class="cart-badge wishlist-badge" id="wishCount">0</span></a>
+      <a href="account.html" class="icon-btn user-btn" id="userBtn">👤</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a><a href="account.html">Account</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> › Shop</div>
+  <h1>Our Fresh Collection</h1>
+  <p>Sweets, cakes, bakery items, ice creams, shakes, cool drinks and dry fruits</p>
+</div>
+
+<div class="shop-layout">
+  <!-- FILTERS SIDEBAR -->
+  <aside class="filter-sidebar" id="filterSidebar">
+    <div class="filter-group">
+      <div class="filter-group-title">Categories</div>
+      <div id="categoryFilters"></div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-title">Price Range</div>
+      <div class="price-range">
+        <input type="number" id="minPrice" placeholder="Min" min="0" onchange="applyFilters()">
+        <span>–</span>
+        <input type="number" id="maxPrice" placeholder="Max" min="0" onchange="applyFilters()">
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-title">Rating</div>
+      <label class="filter-option"><input type="radio" name="rating" value="0" checked onchange="applyFilters()"><label>All Ratings</label></label>
+      <label class="filter-option"><input type="radio" name="rating" value="4.5" onchange="applyFilters()"><label>4.5★ & above</label></label>
+      <label class="filter-option"><input type="radio" name="rating" value="4" onchange="applyFilters()"><label>4★ & above</label></label>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-title">Offers</div>
+      <label class="filter-option"><input type="checkbox" id="onSale" onchange="applyFilters()"><label>On Sale</label></label>
+      <label class="filter-option"><input type="checkbox" id="newItems" onchange="applyFilters()"><label>New Arrivals</label></label>
+    </div>
+    <button class="filter-btn" onclick="resetFilters()">Reset Filters</button>
+  </aside>
+
+  <!-- MAIN PRODUCTS -->
+  <div class="shop-main">
+    <div class="filter-bar">
+      <div class="results-count" id="resultsCount">Showing all products</div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button onclick="document.getElementById('filterSidebar').classList.toggle('open')" style="display:none;" id="filterToggleBtn" class="add-btn" style="font-size:13px;">⚙️ Filters</button>
+        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+          <option value="default">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="shopGrid"></div>
+    <div id="noResults" style="display:none;text-align:center;padding:60px;color:var(--text-muted);">
+      <div style="font-size:48px;margin-bottom:16px;">🍭</div>
+      <h3 style="color:var(--brown);margin-bottom:8px;">No items found</h3>
+      <p>Try adjusting your filters</p>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function applyFilters(){
+  let list = [...products];
+  const cat = document.querySelector('input[name="cat"]:checked').value;
+  const minRating = parseFloat(document.querySelector('input[name="rating"]:checked').value)||0;
+  const minP = parseFloat(document.getElementById('minPrice').value)||0;
+  const maxP = parseFloat(document.getElementById('maxPrice').value)||Infinity;
+  const onSale = document.getElementById('onSale').checked;
+  const newItems = document.getElementById('newItems').checked;
+  const sort = document.getElementById('sortSelect').value;
+
+  if(cat!=='all') list=list.filter(p=>p.category===cat);
+  if(minRating) list=list.filter(p=>p.rating>=minRating);
+  if(minP) list=list.filter(p=>p.price>=minP);
+  if(maxP<Infinity) list=list.filter(p=>p.price<=maxP);
+  if(onSale) list=list.filter(p=>p.badge==='sale'||p.oldPrice);
+  if(newItems) list=list.filter(p=>p.badge==='new');
+
+  if(sort==='price-low') list.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-high') list.sort((a,b)=>b.price-a.price);
+  else if(sort==='rating') list.sort((a,b)=>b.rating-a.rating);
+  else if(sort==='newest') list.sort((a,b)=>b.id-a.id);
+
+  const grid=document.getElementById('shopGrid');
+  const noRes=document.getElementById('noResults');
+  document.getElementById('resultsCount').textContent=`Showing ${list.length} product${list.length!==1?'s':''}`;
+  if(!list.length){grid.innerHTML='';noRes.style.display='block';}
+  else{noRes.style.display='none';grid.innerHTML=list.map(productCard).join('');}
+}
+
+function resetFilters(){
+  document.querySelector('input[name="cat"][value="all"]').checked=true;
+  document.querySelector('input[name="rating"][value="0"]').checked=true;
+  document.getElementById('minPrice').value='';
+  document.getElementById('maxPrice').value='';
+  document.getElementById('onSale').checked=false;
+  document.getElementById('newItems').checked=false;
+  document.getElementById('sortSelect').value='default';
+  applyFilters();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderCategoryFilters('categoryFilters');
+  // Check URL param for category
+  const params=new URLSearchParams(window.location.search);
+  const cat=params.get('cat');
+  if(cat){
+    const radio=document.querySelector(`input[name="cat"][value="${cat}"]`);
+    if(radio) radio.checked=true;
+  }
+  applyFilters();
+  updateHeaderCounts();
+});
+</script>
+</body>
+</html>

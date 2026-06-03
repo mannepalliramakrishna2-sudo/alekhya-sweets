@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist - Alekhya Ghee Sweets</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><span>🚚 Free delivery on orders above ₹500</span><span>📞 085550 86222</span><span>⏰ 7 AM – 10 PM Daily</span></div>
+<header><div class="header-inner">
+  <a href="index.html" class="logo"><div class="logo-icon">🪔</div><div class="logo-text"><span class="logo-name">Alekhya</span><span class="logo-sub">Ghee Sweets & Bakery</span></div></a>
+  <nav><a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <div class="header-actions">
+    <div class="search-wrap"><input type="text" id="searchInput" placeholder="Search sweets..." onkeyup="searchProducts(this.value)"><span class="search-icon">🔍</span><div class="search-dropdown" id="searchDropdown"></div></div>
+    <a href="cart.html" class="icon-btn">🛒<span class="cart-badge" id="cartCount">0</span></a>
+    <a href="wishlist.html" class="icon-btn">❤️<span class="cart-badge wishlist-badge" id="wishCount">0</span></a>
+    <a href="account.html" class="icon-btn" id="userBtn">👤</a>
+  </div>
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+</div><div class="mobile-nav" id="mobileNav"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></header>
+
+<div class="page-hero"><div class="breadcrumb"><a href="index.html">Home</a> › Wishlist</div><h1>❤️ My Wishlist</h1></div>
+
+<div class="wishlist-page">
+  <div id="wishlistGrid" class="products-grid"></div>
+  <div id="wishEmpty" style="display:none;text-align:center;padding:60px;"><div style="font-size:64px;margin-bottom:16px;">💔</div><h3 style="color:var(--brown);margin-bottom:8px;">Your wishlist is empty</h3><p style="color:var(--text-muted);margin-bottom:20px;">Save items you love for later!</p><a href="products.html" class="btn-primary">Browse Products</a></div>
+</div>
+
+<footer style="background:var(--brown);color:rgba(255,255,255,.75);padding:30px 24px;text-align:center;margin-top:40px;"><p style="font-size:13px;opacity:.6;">© 2025 Alekhya Ghee Sweets & Bakery</p></footer>
+<div class="notif" id="notif"></div>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  updateHeaderCounts();
+  renderWishlist();
+});
+function renderWishlist(){
+  const wish=getWishlist();
+  const grid=document.getElementById('wishlistGrid');
+  const empty=document.getElementById('wishEmpty');
+  if(!wish.length){grid.style.display='none';empty.style.display='block';return;}
+  grid.style.display='grid';empty.style.display='none';
+  const wishProducts=wish.map(w=>products.find(p=>p.id===w.id)).filter(Boolean);
+  grid.innerHTML=wishProducts.map(p=>productCard(p)).join('');
+}
+</script>
+</body>
+</html>

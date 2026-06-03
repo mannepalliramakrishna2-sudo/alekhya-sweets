@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product - Alekhya Ghee Sweets & Bakery</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><span>🚚 Free delivery on orders above ₹500</span><span>📞 085550 86222</span><span>⏰ Open: 7 AM – 10 PM Daily</span></div>
+<header id="mainHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">🪔</div><div class="logo-text"><span class="logo-name">Alekhya</span><span class="logo-sub">Ghee Sweets & Bakery</span></div></a>
+    <nav><a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div class="header-actions">
+      <div class="search-wrap"><input type="text" id="searchInput" placeholder="Search sweets, cakes..." onkeyup="searchProducts(this.value)"><span class="search-icon">🔍</span><div class="search-dropdown" id="searchDropdown"></div></div>
+      <a href="cart.html" class="icon-btn">🛒<span class="cart-badge" id="cartCount">0</span></a>
+      <a href="wishlist.html" class="icon-btn">❤️<span class="cart-badge wishlist-badge" id="wishCount">0</span></a>
+      <a href="account.html" class="icon-btn" id="userBtn">👤</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a><a href="account.html">Account</a></div>
+</header>
+
+<div style="background:var(--cream-dark);padding:12px 24px;border-bottom:1px solid var(--border);">
+  <div style="max-width:1100px;margin:0 auto;font-size:13px;color:var(--text-muted);">
+    <a href="index.html" style="color:var(--gold-dark);">Home</a> › <a href="products.html" style="color:var(--gold-dark);">Shop</a> › <span id="breadcrumbName">Product</span>
+  </div>
+</div>
+
+<div class="product-detail" id="productDetail">
+  <div style="text-align:center;padding:60px;color:var(--text-muted);grid-column:1/-1;">Loading...</div>
+</div>
+
+<section style="background:var(--cream-dark);padding:48px 24px;">
+  <div class="container">
+    <div class="section-header"><span class="section-badge">You May Also Like</span><h2 class="section-title">Related Products</h2></div>
+    <div class="products-grid" id="relatedGrid"></div>
+  </div>
+</section>
+
+<footer style="background:var(--brown);color:rgba(255,255,255,.75);padding:30px 24px;text-align:center;">
+  <p style="font-size:13px;opacity:.6;">© 2025 Alekhya Ghee Sweets & Bakery, Nellore. All rights reserved.</p>
+</footer>
+
+<div class="notif" id="notif"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+let currentProduct = null;
+let selectedQty = 1;
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateHeaderCounts();
+  const id = parseInt(new URLSearchParams(window.location.search).get('id'));
+  const p = products.find(x => x.id === id);
+  if (!p) { document.getElementById('productDetail').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-muted);"><h2>Product not found</h2><a href="products.html" class="btn-primary" style="margin-top:20px;display:inline-block;">Back to Shop</a></div>'; return; }
+  currentProduct = p;
+  document.title = `${p.name} - Alekhya Ghee Sweets`;
+  document.getElementById('breadcrumbName').textContent = p.name;
+  renderProduct(p);
+  renderRelated(p);
+});
+
+function renderProduct(p) {
+  const wished = isWishlisted(p.id);
+  const disc = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+  document.getElementById('productDetail').innerHTML = `
+    <div class="detail-gallery">
+      <div class="main-img"><img id="mainImg" src="${p.image}" alt="${p.name}" onerror="this.src='${p.fallback}'"></div>
+      <div class="thumb-row">
+        <div class="thumb active" onclick="changeImg('${p.image}','${p.fallback}',this)"><img src="${p.image}" onerror="this.src='${p.fallback}'" alt="${p.name}"></div>
+        <div class="thumb" onclick="changeImg('${p.fallback}','${p.image}',this)"><img src="${p.fallback}" alt="${p.name}"></div>
+        <div class="thumb" onclick="changeImg('${p.fallback}','${p.image}',this)"><img src="${p.fallback}" alt="${p.name}"></div>
+      </div>
+    </div>
+    <div class="detail-info">
+      <div class="prod-cat">${catLabel(p.category)}</div>
+      <h1>${p.name}</h1>
+      <div class="detail-rating">
+        <span class="stars" style="font-size:18px;">${'★'.repeat(Math.floor(p.rating))}${ p.rating % 1 >= .5 ? '½' : ''}</span>
+        <span style="font-size:14px;color:var(--text-muted);font-weight:600;">${p.rating} · ${p.reviews} reviews</span>
+        <span style="font-size:13px;color:var(--green);font-weight:700;background:var(--green-light);padding:2px 10px;border-radius:8px;">✓ In Stock</span>
+      </div>
+      <div class="detail-price-row">
+        <span class="detail-price">₹${p.price}</span>
+        ${p.oldPrice ? `<span class="detail-old-price">₹${p.oldPrice}</span><span class="detail-discount">${disc}% OFF</span>` : ''}
+      </div>
+      <p class="detail-desc">${p.desc}</p>
+      <div class="detail-meta">
+        <div class="meta-row"><span class="meta-label">Weight/Qty:</span><span class="meta-val">${p.weight}</span></div>
+        <div class="meta-row"><span class="meta-label">Shelf Life:</span><span class="meta-val">${p.shelf}</span></div>
+        <div class="meta-row"><span class="meta-label">Ingredients:</span><span class="meta-val">${p.ingredients}</span></div>
+        <div class="meta-row"><span class="meta-label">Quality:</span><span class="meta-val">${qualityNote(p)}</span></div>
+      </div>
+      <div class="qty-selector">
+        <label>Quantity:</label>
+        <div class="qty-control">
+          <button class="qty-btn-ctrl" onclick="changeQty(-1)">−</button>
+          <span class="qty-display" id="qtyDisplay">1</span>
+          <button class="qty-btn-ctrl" onclick="changeQty(1)">+</button>
+        </div>
+        <span style="font-size:13px;color:var(--text-muted);">Total: <strong style="color:var(--brown);" id="totalPrice">₹${p.price}</strong></span>
+      </div>
+      <div class="action-btns">
+        <button class="btn-add-cart" onclick="addToCart(${p.id}, selectedQty)">🛒 Add to Cart</button>
+        <button class="btn-buy-now" onclick="buyNow(${p.id})">⚡ Buy Now</button>
+        <button id="wishBtn" onclick="handleWishDetail(${p.id})" style="background:${wished?'var(--red-light)':'var(--cream-dark)'};border:1.5px solid var(--border);border-radius:30px;padding:14px 18px;font-size:18px;transition:all .2s;">${wished?'♥':'♡'}</button>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);"><span>🚚</span> Free delivery above ₹500</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);"><span>🔄</span> Easy return within 24hrs</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);"><span>✅</span> Freshly prepared</div>
+      </div>
+
+      <div class="tabs-wrap">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab('desc',this)">Description</button>
+          <button class="tab-btn" onclick="switchTab('ingr',this)">Ingredients</button>
+          <button class="tab-btn" onclick="switchTab('reviews',this)">Reviews (${p.reviews})</button>
+        </div>
+        <div class="tab-content active" id="tab-desc">
+          <p>${p.desc}</p><br>
+          <p>Every item is selected or prepared fresh with careful packing for takeaway and delivery. Sweets are made with traditional recipes, cakes and bakery items are baked fresh, and chilled items are served cold for best taste.</p>
+        </div>
+        <div class="tab-content" id="tab-ingr">
+          <p><strong>Ingredients:</strong> ${p.ingredients}</p><br>
+          <p><strong>Allergens:</strong> May contain nuts, dairy, and gluten.</p><br>
+          <p><strong>Storage:</strong> Store in a cool, dry place. Best consumed within ${p.shelf} of purchase. Refrigerate during summer.</p><br>
+          <p><strong>Weight:</strong> ${p.weight} (net weight may vary slightly as products are hand-made).</p>
+        </div>
+        <div class="tab-content" id="tab-reviews">
+          <div style="margin-bottom:20px;">
+            <div style="font-size:48px;font-family:'Playfair Display',serif;color:var(--brown);font-weight:700;">${p.rating}</div>
+            <div style="color:var(--gold);font-size:22px;">${'★'.repeat(Math.floor(p.rating))}</div>
+            <div style="font-size:13px;color:var(--text-muted);">Based on ${p.reviews} reviews</div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:16px;">
+            <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border-light);">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <div style="width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">R</div>
+                <div><strong style="font-size:14px;color:var(--brown);">Ravi Kumar</strong><span style="font-size:12px;color:var(--text-muted);margin-left:8px;">★★★★★</span></div>
+              </div>
+              <p style="font-size:13px;font-style:italic;">"Absolutely delicious! Just like my grandmother used to make. The ghee fragrance is divine."</p>
+            </div>
+            <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border-light);">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <div style="width:36px;height:36px;background:#C45AB3;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">P</div>
+                <div><strong style="font-size:14px;color:var(--brown);">Priya Lakshmi</strong><span style="font-size:12px;color:var(--text-muted);margin-left:8px;">★★★★★</span></div>
+              </div>
+              <p style="font-size:13px;font-style:italic;">"Best quality sweets in Nellore! I always order for festivals. Never disappointed."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function changeImg(src, fallback, thumb) {
+  document.getElementById('mainImg').src = src;
+  document.getElementById('mainImg').onerror = () => document.getElementById('mainImg').src = fallback;
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+
+function qualityNote(p) {
+  if (['ghee','traditional'].includes(p.category)) return 'Traditional recipe with pure ghee ingredients';
+  if (['icecream','shakes','drinks','coolcake'].includes(p.category)) return 'Serve chilled for best taste';
+  if (p.category === 'dry') return 'Premium dry fruits and fresh packing';
+  if (p.category === 'bakery') return 'Fresh bakery preparation';
+  return 'Freshly prepared and carefully packed';
+}
+
+function changeQty(delta) {
+  selectedQty = Math.max(1, Math.min(20, selectedQty + delta));
+  document.getElementById('qtyDisplay').textContent = selectedQty;
+  document.getElementById('totalPrice').textContent = `₹${currentProduct.price * selectedQty}`;
+}
+
+function buyNow(id) {
+  addToCart(id, selectedQty);
+  window.location.href = 'cart.html';
+}
+
+function handleWishDetail(id) {
+  const added = toggleWishlist(id);
+  const btn = document.getElementById('wishBtn');
+  btn.textContent = added ? '♥' : '♡';
+  btn.style.background = added ? 'var(--red-light)' : 'var(--cream-dark)';
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderRelated(p) {
+  const related = products.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+  document.getElementById('relatedGrid').innerHTML = related.map(productCard).join('');
+}
+</script>
+</body>
+</html>

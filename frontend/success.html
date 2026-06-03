@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed - Alekhya Ghee Sweets</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+@keyframes popIn{0%{transform:scale(0.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.success-icon{animation:popIn .6s ease forwards;}
+.success-page>*{animation:fadeUp .5s ease forwards;opacity:0;}
+.success-page>*:nth-child(1){animation-delay:.1s}
+.success-page>*:nth-child(2){animation-delay:.25s}
+.success-page>*:nth-child(3){animation-delay:.4s}
+.success-page>*:nth-child(4){animation-delay:.55s}
+.success-page>*:nth-child(5){animation-delay:.7s}
+.success-page>*:nth-child(6){animation-delay:.85s}
+</style>
+</head>
+<body>
+<div class="topbar"><span>🚚 Free delivery on orders above ₹500</span><span>📞 085550 86222</span><span>⏰ Open: 7 AM – 10 PM Daily</span></div>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">🪔</div><div class="logo-text"><span class="logo-name">Alekhya</span><span class="logo-sub">Ghee Sweets & Bakery</span></div></a>
+    <div class="header-actions">
+      <a href="cart.html" class="icon-btn">🛒<span class="cart-badge" id="cartCount">0</span></a>
+      <a href="account.html" class="icon-btn" id="userBtn">👤</a>
+    </div>
+  </div>
+</header>
+
+<div class="success-page">
+  <div class="success-icon">🎉</div>
+  <h1>Order Confirmed!</h1>
+  <p>Thank you for your order! We've received it and will start preparing your sweets right away. Your order details are ready for WhatsApp confirmation.</p>
+
+  <div class="order-confirm-box" id="orderBox">
+    <div style="text-align:center;padding:20px;color:var(--text-muted);">Loading order details...</div>
+  </div>
+
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+    <a href="orders.html" class="btn-primary">Track My Order 📦</a>
+    <a href="index.html" class="btn-brown">Continue Shopping →</a>
+  </div>
+
+  <div style="background:var(--cream-dark);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:8px;text-align:left;">
+    <h3 style="font-family:'Playfair Display',serif;color:var(--brown);margin-bottom:14px;">What happens next?</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:center;gap:12px;"><div style="width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;flex-shrink:0;">1</div><span style="font-size:14px;color:var(--text-muted);">We'll <strong style="color:var(--brown);">confirm your order</strong> via WhatsApp within 15 minutes</span></div>
+      <div style="display:flex;align-items:center;gap:12px;"><div style="width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;flex-shrink:0;">2</div><span style="font-size:14px;color:var(--text-muted);">Our team will <strong style="color:var(--brown);">freshly prepare</strong> your sweets with love</span></div>
+      <div style="display:flex;align-items:center;gap:12px;"><div style="width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;flex-shrink:0;">3</div><span style="font-size:14px;color:var(--text-muted);">Your order will be <strong style="color:var(--brown);">delivered</strong> to your doorstep fresh!</span></div>
+    </div>
+  </div>
+
+  <div style="background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;">
+    <p id="notifySummary" style="font-size:14px;color:var(--text-muted);margin-bottom:14px;">Checking order notification status...</p>
+    <button onclick="sendCustomerOrderWhatsApp()" style="background:#25D366;color:white;border:none;border-radius:12px;padding:12px 24px;font-size:14px;font-weight:800;cursor:pointer;width:100%;margin-bottom:10px;">💬 Send Details to My WhatsApp</button>
+    <button onclick="sendCustomerOrderEmail()" style="background:var(--gold-dark);color:white;border:none;border-radius:12px;padding:12px 24px;font-size:14px;font-weight:800;cursor:pointer;width:100%;margin-bottom:10px;">✉️ Email Order Details</button>
+    <button onclick="openWhatsApp()" style="background:var(--brown);color:white;border:none;border-radius:12px;padding:12px 24px;font-size:14px;font-weight:800;cursor:pointer;width:100%;">Chat with Store</button>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+<footer style="background:var(--brown);color:rgba(255,255,255,.75);padding:30px 24px;text-align:center;margin-top:40px;">
+  <p style="font-size:13px;opacity:.6;">© 2025 Alekhya Ghee Sweets & Bakery, Nellore. All rights reserved.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  updateHeaderCounts();
+  const order = JSON.parse(localStorage.getItem('alekhya_last_order')||'null');
+  const box = document.getElementById('orderBox');
+  if (!order) { box.innerHTML='<p style="text-align:center;color:var(--text-muted);">No recent order found.</p>'; return; }
+  box.innerHTML = `
+    <div class="confirm-row"><span>Order ID</span><span style="color:var(--gold-dark);">#${order.orderId}</span></div>
+    <div class="confirm-row"><span>Date & Time</span><span>${order.date}</span></div>
+    <div class="confirm-row"><span>Customer</span><span>${order.customer.name}</span></div>
+    <div class="confirm-row"><span>Phone</span><span>${order.customer.phone}</span></div>
+    <div class="confirm-row"><span>Delivery To</span><span style="max-width:220px;text-align:right;line-height:1.4;">${order.customer.address}</span></div>
+    <div class="confirm-row"><span>Items</span><span>${order.items.length} item(s)</span></div>
+    <div class="confirm-row"><span>Payment</span><span>${order.payment}</span></div>
+    <div class="confirm-row" style="font-size:16px;font-weight:800;"><span style="color:var(--brown);">Total Paid</span><span style="color:var(--green);">₹${order.total}</span></div>
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border-light);">
+      <div style="font-size:12px;font-weight:800;color:var(--text-muted);letter-spacing:1px;margin-bottom:8px;">ITEMS ORDERED</div>
+      ${order.items.map(i=>`<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span style="color:var(--text-muted);">${i.name} × ${i.qty}</span><span style="font-weight:700;color:var(--brown);">₹${i.price*i.qty}</span></div>`).join('')}
+    </div>`;
+
+  renderNotificationSummary(order);
+  showOrderReadyNotice(order);
+});
+
+function renderNotificationSummary(order) {
+  const el = document.getElementById('notifySummary');
+  const state = JSON.parse(localStorage.getItem('alekhya_order_notification') || 'null');
+  if (!el) return;
+  if (state && state.orderId === order.orderId && state.automatic && state.sent && state.sent.length) {
+    el.textContent = 'Order notification sent automatically. You can also keep a WhatsApp or email copy below.';
+    el.style.color = 'var(--green)';
+    el.style.fontWeight = '800';
+    return;
+  }
+  el.textContent = 'Order details are saved. Use WhatsApp or email below to keep a copy and confirm with the shop.';
+}
+
+function showOrderReadyNotice(order) {
+  setTimeout(() => {
+    const n = document.createElement('div');
+    n.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--green);color:white;padding:12px 24px;border-radius:30px;font-size:13px;font-weight:700;z-index:9999;';
+    n.textContent = 'WhatsApp order details are ready for ' + order.customer.phone;
+    document.body.appendChild(n);
+    setTimeout(()=>n.remove(), 4000);
+  }, 2000);
+}
+
+function openWhatsApp() {
+  window.open(storeWhatsappUrl('Hi Alekhya Sweets, I need help with my order.'), '_blank');
+}
+
+function sendCustomerOrderWhatsApp() {
+  const order = JSON.parse(localStorage.getItem('alekhya_last_order')||'null');
+  const url = localStorage.getItem('alekhya_customer_whatsapp_url') ||
+    (order ? whatsappUrl(order.customer.phone, orderWhatsAppMessage(order, 'customer')) : '');
+  if (!url) { showNotif('No recent order found.', 'error'); return; }
+  window.open(url, '_blank');
+}
+
+function sendCustomerOrderEmail() {
+  const order = JSON.parse(localStorage.getItem('alekhya_last_order')||'null');
+  const url = localStorage.getItem('alekhya_customer_email_url') ||
+    (order ? mailtoUrl(order.customer.email, orderEmailSubject(order), orderEmailBody(order)) : '');
+  if (!url) { showNotif('No recent order found.', 'error'); return; }
+  window.location.href = url;
+}
+</script>
+</body>
+</html>

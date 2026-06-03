@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Alekhya Ghee Sweets & Bakery</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><span>🚚 Free delivery on orders above ₹500</span><span>📞 085550 86222</span><span>⏰ Open: 7 AM – 10 PM Daily</span></div>
+<header><div class="header-inner">
+  <a href="index.html" class="logo"><div class="logo-icon">🪔</div><div class="logo-text"><span class="logo-name">Alekhya</span><span class="logo-sub">Ghee Sweets & Bakery</span></div></a>
+  <nav><a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html" class="active">About</a><a href="contact.html">Contact</a></nav>
+  <div class="header-actions">
+    <a href="cart.html" class="icon-btn">🛒<span class="cart-badge" id="cartCount">0</span></a>
+    <a href="wishlist.html" class="icon-btn">❤️<span class="cart-badge wishlist-badge" id="wishCount">0</span></a>
+    <a href="account.html" class="icon-btn" id="userBtn">👤</a>
+  </div>
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+</div><div class="mobile-nav" id="mobileNav"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></header>
+
+<div class="page-hero"><div class="breadcrumb"><a href="index.html">Home</a> › About Us</div><h1>Our Sweet Story</h1><p>A decade of trust, tradition, and taste in the heart of Nellore</p></div>
+
+<div class="about-content">
+  <div class="about-story">
+    <div class="about-img"><img src="assets/products/festival-gift-box.jpg" alt="Alekhya sweets gift box" onerror="this.style.background='var(--cream-dark)'"></div>
+    <div class="about-text">
+      <h2>Started With Love, Grown With Trust</h2>
+      <p>Alekhya Ghee Sweets & Bakery was founded over 10 years ago near Poole Bomma on Mini Bypass Road, Venkatramapuram, Srinivasa Agraharam, Ramamurthy Nagar, Nellore. What started as a small local sweet shop has grown into one of Nellore's most beloved confectionery destinations.</p>
+      <p>We specialize in traditional Andhra sweets and savories — all made with 100% pure ghee and the freshest ingredients. Our commitment to quality has never wavered since day one.</p>
+      <p>From bobbatlu and sunnundalu to fresh-baked cakes and birthday specials — every item is crafted with pride, passion, and the warmth of a home kitchen.</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:48px;">
+    <div style="background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;">
+      <div style="font-size:40px;margin-bottom:10px;">🪔</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:var(--brown);margin-bottom:8px;">Our Mission</h3>
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">To bring the taste of traditional Andhra sweets to every home — pure, fresh, and made with love.</p>
+    </div>
+    <div style="background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;">
+      <div style="font-size:40px;margin-bottom:10px;">🌟</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:var(--brown);margin-bottom:8px;">Our Promise</h3>
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">No artificial flavors, no compromises. Every bite should remind you of your grandmother's kitchen.</p>
+    </div>
+    <div style="background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;">
+      <div style="font-size:40px;margin-bottom:10px;">🧈</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:var(--brown);margin-bottom:8px;">Our Ingredient</h3>
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">100% pure cow ghee. We source the finest ghee from trusted local farms for every single product.</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:48px;">
+    <div style="background:linear-gradient(135deg,var(--brown),var(--brown-mid));border-radius:var(--radius);padding:28px;text-align:center;color:white;">
+      <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--gold-light);">10+</div>
+      <div style="font-size:13px;opacity:.8;margin-top:4px;">Years in Business</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--gold-dark),var(--gold));border-radius:var(--radius);padding:28px;text-align:center;color:white;">
+      <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:700;">60+</div>
+      <div style="font-size:13px;opacity:.9;margin-top:4px;">Sweet Varieties</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--green),#1B4A28);border-radius:var(--radius);padding:28px;text-align:center;color:white;">
+      <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:700;">5000+</div>
+      <div style="font-size:13px;opacity:.9;margin-top:4px;">Happy Customers</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--red),#8B1A1A);border-radius:var(--radius);padding:28px;text-align:center;color:white;">
+      <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:700;">4.8★</div>
+      <div style="font-size:13px;opacity:.9;margin-top:4px;">Average Rating</div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,var(--gold-dark),var(--gold));border-radius:var(--radius-lg);padding:40px;text-align:center;color:white;margin-bottom:48px;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:30px;margin-bottom:12px;">We Cater For All Occasions</h2>
+    <p style="opacity:.9;font-size:15px;line-height:1.8;margin-bottom:24px;">Weddings • Birthdays • Anniversaries • Corporate Events • Engagements • Festivals • Diwali • Ugadi • Christmas • Eid</p>
+    <a href="contact.html" class="btn-primary" style="background:white;color:var(--gold-dark);">Contact for Bulk Orders →</a>
+  </div>
+
+  <div style="background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:32px;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:26px;color:var(--brown);margin-bottom:20px;">Visit Our Store</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+      <div>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:16px;">📍 Poole Bomma, Mini Bypass Road, Venkatramapuram, Srinivasa Agraharam, Ramamurthy Nagar, Nellore, Andhra Pradesh 524001</p>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:8px;">📞 085550 86222</p>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:8px;">⏰ Monday – Sunday: 7:00 AM – 10:00 PM</p>
+        <p style="font-size:14px;color:var(--text-muted);">📧 orders@alekhyasweets.com</p>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="contact.html" class="btn-primary" style="font-size:13px;padding:10px 20px;">Get Directions</a>
+          <a href="https://wa.me/918555086222" target="_blank" style="background:#25D366;color:white;border-radius:30px;padding:10px 20px;font-size:13px;font-weight:800;">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div onclick="window.open('https://www.google.com/maps/place/Alekhya+ghee+sweets/@14.4521643,79.9894102,17z','_blank')" style="background:var(--cream-dark);border:1.5px solid var(--border);border-radius:var(--radius);height:200px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-direction:column;gap:8px;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+        <span style="font-size:40px;">🗺️</span>
+        <span style="font-size:14px;font-weight:700;color:var(--brown);">View on Google Maps</span>
+        <span style="font-size:12px;color:var(--text-muted);">Click to open</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer style="background:var(--brown);color:rgba(255,255,255,.75);padding:30px 24px;text-align:center;margin-top:0;"><p style="font-size:13px;opacity:.6;">© 2025 Alekhya Ghee Sweets & Bakery, Nellore. Made with 🧈 & ❤️</p></footer>
+<div class="notif" id="notif"></div>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+</body>
+</html>

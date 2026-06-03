@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account - Alekhya Ghee Sweets & Bakery</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><span>🚚 Free delivery on orders above ₹500</span><span>📞 085550 86222</span><span>⏰ Open: 7 AM – 10 PM Daily</span></div>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">🪔</div><div class="logo-text"><span class="logo-name">Alekhya</span><span class="logo-sub">Ghee Sweets & Bakery</span></div></a>
+    <nav><a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div class="header-actions">
+      <a href="cart.html" class="icon-btn">🛒<span class="cart-badge" id="cartCount">0</span></a>
+      <a href="wishlist.html" class="icon-btn">❤️<span class="cart-badge wishlist-badge" id="wishCount">0</span></a>
+      <a href="account.html" class="icon-btn" id="userBtn">👤</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a><a href="account.html">Account</a></div>
+</header>
+
+<div class="page-hero"><div class="breadcrumb"><a href="index.html">Home</a> › My Account</div><h1>My Account</h1><p>Customer details, orders, and WhatsApp support</p></div>
+
+<div class="orders-page" style="max-width:1000px;">
+  <div class="order-card" id="profileCard">
+    <div style="text-align:center;padding:20px;color:var(--text-muted);">Loading account...</div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0 16px;">
+    <h2 style="font-family:'Playfair Display',serif;color:var(--brown);font-size:26px;">Order Details</h2>
+    <a href="products.html" class="btn-primary" style="padding:11px 22px;font-size:14px;">Shop More</a>
+  </div>
+  <div id="accountOrders"></div>
+</div>
+
+<footer style="background:var(--brown);color:rgba(255,255,255,.75);padding:30px 24px;text-align:center;margin-top:40px;"><p style="font-size:13px;opacity:.6;">© 2025 Alekhya Ghee Sweets & Bakery</p></footer>
+<div class="notif" id="notif"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="js/firebase-auth.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  updateHeaderCounts();
+  const user = getUser();
+  if (!user) {
+    window.location.href = 'login.html?redirect=account.html';
+    return;
+  }
+  renderProfile(user);
+  let orders = JSON.parse(localStorage.getItem('alekhya_orders') || '[]');
+  try {
+    const result = await alekhyaApi.getOrders(user.email);
+    if (Array.isArray(result.orders)) {
+      orders = result.orders;
+      localStorage.setItem('alekhya_orders', JSON.stringify(orders));
+    }
+  } catch (err) {
+    console.warn('Firestore orders load failed, showing browser orders:', err.message);
+  }
+  renderAccountOrders(orders);
+});
+
+function renderProfile(user) {
+  document.getElementById('profileCard').innerHTML = `
+    <div class="order-card-header">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:800;color:var(--brown);">${user.name || 'Customer'}</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Signed in with ${user.provider || 'Firebase'}</div>
+      </div>
+      <button onclick="logoutAccount()" class="add-btn" style="font-size:13px;">Logout</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+      <div style="background:var(--cream-dark);border-radius:var(--radius);padding:16px;">
+        <strong style="display:block;color:var(--brown);font-size:13px;margin-bottom:4px;">Email</strong>
+        <span style="font-size:14px;color:var(--text-muted);">${user.email || '-'}</span>
+      </div>
+      <div style="background:var(--cream-dark);border-radius:var(--radius);padding:16px;">
+        <strong style="display:block;color:var(--brown);font-size:13px;margin-bottom:4px;">Phone</strong>
+        <span style="font-size:14px;color:var(--text-muted);">${user.phone || '-'}</span>
+      </div>
+      <div style="background:var(--cream-dark);border-radius:var(--radius);padding:16px;">
+        <strong style="display:block;color:var(--brown);font-size:13px;margin-bottom:4px;">Saved Address</strong>
+        <span style="font-size:14px;color:var(--text-muted);line-height:1.5;">${user.address || user.lastAddress || '-'}</span>
+      </div>
+      <div style="background:var(--cream-dark);border-radius:var(--radius);padding:16px;">
+        <strong style="display:block;color:var(--brown);font-size:13px;margin-bottom:4px;">Store Support</strong>
+        <a href="${storeWhatsappUrl('Hi Alekhya Sweets, I need account support.')}" target="_blank" style="font-size:14px;color:var(--gold-dark);font-weight:800;">WhatsApp ${STORE_PHONE_DISPLAY}</a>
+      </div>
+    </div>`;
+}
+
+function renderAccountOrders(orders) {
+  const container = document.getElementById('accountOrders');
+  if (!orders.length) {
+    container.innerHTML = `<div class="order-card" style="text-align:center;padding:56px 24px;"><div style="font-size:54px;margin-bottom:14px;">📦</div><h3 style="color:var(--brown);margin-bottom:8px;">No orders yet</h3><p style="color:var(--text-muted);margin-bottom:20px;">Your order details will appear here after checkout.</p><a href="products.html" class="btn-primary">Shop Now</a></div>`;
+    return;
+  }
+  const statusColors = {Confirmed:'status-confirmed',Processing:'status-processing',Delivered:'status-delivered'};
+  container.innerHTML = orders.map(o => `
+    <div class="order-card">
+      <div class="order-card-header">
+        <div>
+          <div class="order-id">Order #${o.orderId}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${o.date || ''}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-size:16px;font-weight:800;color:var(--brown);">₹${o.total}</span>
+          <span class="order-status ${statusColors[o.status] || 'status-confirmed'}">${o.status || 'Confirmed'}</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:10px;margin-bottom:14px;">
+        ${o.items.map(i => `<div style="display:flex;align-items:center;gap:10px;">
+          <img src="${i.image}" onerror="this.src='${i.fallback}'" alt="${i.name}" style="width:48px;height:48px;border-radius:8px;object-fit:cover;">
+          <div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:700;color:var(--brown);">${i.name}</div><div style="font-size:12px;color:var(--text-muted);">Qty: ${i.qty} x ₹${i.price}</div></div>
+          <div style="font-size:14px;font-weight:800;color:var(--gold-dark);">₹${i.price * i.qty}</div>
+        </div>`).join('')}
+      </div>
+      <div style="border-top:1px solid var(--border-light);padding-top:12px;display:grid;gap:8px;font-size:13px;color:var(--text-muted);">
+        <div><strong style="color:var(--brown);">Customer:</strong> ${o.customer.name} · ${o.customer.phone}</div>
+        <div><strong style="color:var(--brown);">Delivery:</strong> ${o.customer.address}</div>
+        <div><strong style="color:var(--brown);">Payment:</strong> ${o.payment}</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button onclick="sendOrderToCustomer('${o.orderId}')" class="add-btn" style="font-size:13px;background:#25D366;">Send to My WhatsApp</button>
+        <button onclick="openOrderSupport('${o.orderId}')" class="add-btn" style="font-size:13px;">WhatsApp Support</button>
+      </div>
+    </div>`).join('');
+}
+
+function findOrder(orderId) {
+  return JSON.parse(localStorage.getItem('alekhya_orders') || '[]').find(o => o.orderId === orderId);
+}
+
+function sendOrderToCustomer(orderId) {
+  const order = findOrder(orderId);
+  if (!order) { showNotif('Order not found.', 'error'); return; }
+  window.open(whatsappUrl(order.customer.phone, orderWhatsAppMessage(order, 'customer')), '_blank');
+}
+
+function openOrderSupport(orderId) {
+  window.open(storeWhatsappUrl('Hi! I need help with my order #' + orderId), '_blank');
+}
+
+async function logoutAccount() {
+  try {
+    if (window.alekhyaFirebase) await alekhyaFirebase.logout();
+  } catch (err) {
+    console.info('Firebase logout skipped:', err.message);
+  }
+  localStorage.removeItem('alekhya_user');
+  window.location.href = 'login.html';
+}
+</script>
+</body>
+</html>

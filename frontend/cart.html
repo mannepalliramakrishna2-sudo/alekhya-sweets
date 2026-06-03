@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - Alekhya Ghee Sweets & Bakery</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><span>🚚 Free delivery on orders above ₹500</span><span>📞 085550 86222</span><span>⏰ Open: 7 AM – 10 PM Daily</span></div>
+<header id="mainHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">🪔</div><div class="logo-text"><span class="logo-name">Alekhya</span><span class="logo-sub">Ghee Sweets & Bakery</span></div></a>
+    <nav><a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div class="header-actions">
+      <div class="search-wrap"><input type="text" id="searchInput" placeholder="Search sweets..." onkeyup="searchProducts(this.value)"><span class="search-icon">🔍</span><div class="search-dropdown" id="searchDropdown"></div></div>
+      <a href="cart.html" class="icon-btn">🛒<span class="cart-badge" id="cartCount">0</span></a>
+      <a href="wishlist.html" class="icon-btn">❤️<span class="cart-badge wishlist-badge" id="wishCount">0</span></a>
+      <a href="account.html" class="icon-btn" id="userBtn">👤</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a><a href="account.html">Account</a></div>
+</header>
+
+<div class="page-hero"><div class="breadcrumb"><a href="index.html">Home</a> › Cart</div><h1>Your Cart</h1></div>
+
+<div class="cart-layout">
+  <div>
+    <div class="cart-items-section">
+      <div class="cart-items-header">🛒 Cart Items (<span id="cartItemCount">0</span>)</div>
+      <div id="cartBody"></div>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:16px;flex-wrap:wrap;">
+      <a href="products.html" class="btn-outline" style="color:var(--brown);border-color:var(--border);font-size:14px;padding:11px 22px;">← Continue Shopping</a>
+      <button onclick="clearCart()" style="background:none;border:1.5px solid var(--red);color:var(--red);border-radius:30px;padding:11px 22px;font-size:14px;font-weight:700;">🗑 Clear Cart</button>
+    </div>
+  </div>
+
+  <div class="cart-summary">
+    <div class="summary-title">Order Summary</div>
+    <div class="summary-row"><span>Subtotal</span><span>₹<span id="subtotal">0</span></span></div>
+    <div class="summary-row"><span>Delivery</span><span id="deliveryFee" style="color:var(--green);font-weight:700;">FREE</span></div>
+    <div class="summary-row" id="discountRow" style="display:none;color:var(--green);"><span>Promo Discount</span><span>−₹<span id="discountAmt">0</span></span></div>
+
+    <div class="promo-input-wrap">
+      <input type="text" id="promoInput" placeholder="Enter promo code" style="text-transform:uppercase;">
+      <button class="apply-promo-btn" onclick="applyPromoCode()">Apply</button>
+    </div>
+    <div id="promoMsg" style="font-size:12px;margin-bottom:8px;display:none;"></div>
+    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Try: ALEKHYA15 · WELCOME10 · SWEET20</div>
+
+    <div class="summary-row total"><span>Total</span><span>₹<span id="grandTotal">0</span></span></div>
+    <div style="font-size:12px;color:var(--green);margin-bottom:12px;" id="savingsMsg"></div>
+
+    <button class="checkout-main-btn" onclick="goCheckout()">Proceed to Checkout →</button>
+    <div class="payment-icons">
+      <span class="payment-icon">UPI</span><span class="payment-icon">VISA</span><span class="payment-icon">Mastercard</span><span class="payment-icon">COD</span>
+    </div>
+  </div>
+</div>
+
+<section style="background:var(--cream-dark);padding:48px 24px;">
+  <div class="container">
+    <div class="section-header"><span class="section-badge">Don't Forget</span><h2 class="section-title">You Might Also Like</h2></div>
+    <div class="products-grid" id="suggestedGrid"></div>
+  </div>
+</section>
+
+<footer style="background:var(--brown);color:rgba(255,255,255,.75);padding:30px 24px;text-align:center;"><p style="font-size:13px;opacity:.6;">© 2025 Alekhya Ghee Sweets & Bakery, Nellore. All rights reserved.</p></footer>
+
+<div class="notif" id="notif"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+let appliedDiscount = 0;
+
+function renderCart() {
+  const cart = getCart();
+  const body = document.getElementById('cartBody');
+  document.getElementById('cartItemCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+  if (!cart.length) {
+    body.innerHTML = `<div class="cart-empty-state"><div class="empty-icon">🛒</div><h3 style="color:var(--brown);margin-bottom:8px;">Your cart is empty!</h3><p style="color:var(--text-muted);margin-bottom:20px;">Add some delicious sweets to get started.</p><a href="products.html" class="btn-primary">Shop Now 🍭</a></div>`;
+    updateSummary();
+    return;
+  }
+  body.innerHTML = cart.map(item => `
+    <div class="cart-item-row">
+      <img class="cart-item-img" src="${item.image}" alt="${item.name}" onerror="this.src='${item.fallback}'">
+      <div class="cart-item-info">
+        <div class="cart-item-name"><a href="product.html?id=${item.id}" style="color:var(--brown);">${item.name}</a></div>
+        <div class="cart-item-weight">${item.weight||''}</div>
+        <div class="cart-item-price">₹${item.price} each</div>
+        <div class="item-qty-ctrl">
+          <button class="iq-btn" onclick="updateQty(${item.id},-1)">−</button>
+          <span class="iq-num">${item.qty}</span>
+          <button class="iq-btn" onclick="updateQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <div class="cart-item-subtotal">₹${item.price * item.qty}</div>
+        <button class="cart-remove-btn" onclick="removeFromCart(${item.id})">🗑</button>
+      </div>
+    </div>`).join('');
+  updateSummary();
+}
+
+function updateQty(id, delta) {
+  let cart = getCart();
+  const item = cart.find(x=>x.id===id);
+  if (item) { item.qty += delta; if (item.qty <= 0) cart = cart.filter(x=>x.id!==id); }
+  saveCart(cart);
+  updateHeaderCounts();
+  appliedDiscount = 0;
+  document.getElementById('promoMsg').style.display='none';
+  document.getElementById('discountRow').style.display='none';
+  renderCart();
+}
+
+function removeFromCart(id) {
+  let cart = getCart().filter(x=>x.id!==id);
+  saveCart(cart);
+  updateHeaderCounts();
+  renderCart();
+  showNotif('Item removed from cart');
+}
+
+function clearCart() {
+  if (!confirm('Clear all items from cart?')) return;
+  saveCart([]);
+  updateHeaderCounts();
+  appliedDiscount = 0;
+  renderCart();
+}
+
+function updateSummary() {
+  const cart = getCart();
+  const sub = cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  const delivery = sub >= 500 ? 0 : 50;
+  const grand = sub + delivery - appliedDiscount;
+  document.getElementById('subtotal').textContent = sub;
+  document.getElementById('deliveryFee').textContent = delivery === 0 ? 'FREE' : `₹${delivery}`;
+  document.getElementById('deliveryFee').style.color = delivery===0 ? 'var(--green)' : 'var(--brown)';
+  document.getElementById('grandTotal').textContent = Math.max(0,grand);
+  if (appliedDiscount > 0) {
+    document.getElementById('discountAmt').textContent = appliedDiscount;
+    document.getElementById('discountRow').style.display='flex';
+    document.getElementById('savingsMsg').textContent = `🎉 You're saving ₹${appliedDiscount} on this order!`;
+  } else {
+    document.getElementById('savingsMsg').textContent = sub < 500 && sub > 0 ? `Add ₹${500-sub} more for FREE delivery!` : '';
+  }
+  localStorage.setItem('alekhya_delivery', delivery);
+  localStorage.setItem('alekhya_discount', appliedDiscount);
+}
+
+function applyPromoCode() {
+  const cart = getCart();
+  const sub = cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  const code = document.getElementById('promoInput').value.trim();
+  const result = applyPromo(code, sub);
+  const msg = document.getElementById('promoMsg');
+  msg.style.display='block';
+  if (result.valid) {
+    appliedDiscount = result.discount;
+    msg.style.color='var(--green)';
+    msg.textContent='✓ ' + result.msg;
+    localStorage.setItem('alekhya_promo', code);
+  } else {
+    appliedDiscount = 0;
+    msg.style.color='var(--red)';
+    msg.textContent='✗ ' + result.msg;
+  }
+  renderCart();
+}
+
+function goCheckout() {
+  const user = getUser();
+  if (!user) { showNotif('Please login to checkout', 'error'); setTimeout(()=>window.location.href='login.html?redirect=checkout.html',1200); return; }
+  if (!getCart().length) { showNotif('Your cart is empty!','error'); return; }
+  window.location.href = 'checkout.html';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateHeaderCounts();
+  renderCart();
+  const suggested = products.filter(p=>p.featured).slice(0,4);
+  document.getElementById('suggestedGrid').innerHTML = suggested.map(productCard).join('');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alekhya Ghee Sweets & Bakery - Nellore</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>🚚 Free delivery on orders above ₹500</span>
+  <span>📞 085550 86222</span>
+  <span>⏰ Open: 7 AM – 10 PM Daily</span>
+</div>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🪔</div>
+      <div class="logo-text">
+        <span class="logo-name">Alekhya</span>
+        <span class="logo-sub">Ghee Sweets & Bakery</span>
+      </div>
+    </a>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Search sweets, cakes..." onkeyup="searchProducts(this.value)">
+        <span class="search-icon">🔍</span>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <a href="cart.html" class="icon-btn cart-btn">🛒<span class="cart-badge" id="cartCount">0</span></a>
+      <a href="wishlist.html" class="icon-btn">❤️<span class="cart-badge wishlist-badge" id="wishCount">0</span></a>
+      <a href="account.html" class="icon-btn user-btn" id="userBtn">👤</a>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">Cart</a>
+    <a href="account.html">Account</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="assets/products/festival-gift-box.jpg" alt="">
+    <img src="assets/products/cool-cake.svg" alt="">
+    <img src="assets/products/ice-cream.svg" alt="">
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Fresh sweets, cakes, shakes and bakery from Nellore</div>
+    <h1>Alekhya Ghee Sweets & Bakery</h1>
+    <p>Pure ghee sweets, celebration cakes, ice creams, dry fruits, milk shakes, cool drinks and fresh bakery items prepared for every family moment.</p>
+    <div class="hero-btns">
+      <a href="products.html" class="btn-primary">Shop Now</a>
+      <a href="products.html?cat=coolcake" class="btn-outline">Order Cakes</a>
+      <a href="about.html" class="btn-outline">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years of Trust</div></div>
+      <div class="stat"><div class="stat-num">58</div><div class="stat-label">Shop Items</div></div>
+      <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">Customer Rating</div></div>
+      <div class="stat"><div class="stat-num">7 AM</div><div class="stat-label">Daily Opening</div></div>
+    </div>
+  </div>
+  <div class="hero-gallery" aria-hidden="true">
+    <img class="hero-shot hero-shot-main" src="assets/products/kaju-katli.jpg" alt="">
+    <img class="hero-shot hero-shot-top" src="assets/products/cool-cake.svg" alt="">
+    <img class="hero-shot hero-shot-bottom" src="assets/products/milk-shake.svg" alt="">
+  </div>
+  <div class="hero-quick-links">
+    <a href="products.html?cat=ghee"><span>Ghee Sweets</span><strong>Kaju Katli</strong></a>
+    <a href="products.html?cat=coolcake"><span>Cool Cakes</span><strong>Black Forest</strong></a>
+    <a href="products.html?cat=shakes"><span>Milk Shakes</span><strong>Badam Shake</strong></a>
+    <a href="products.html?cat=icecream"><span>Ice Creams</span><strong>Mango Kulfi</strong></a>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Browse Categories</span>
+      <h2 class="section-title">What Are You Craving?</h2>
+      <p class="section-sub">From traditional ghee sweets to cool cakes, ice creams, milk shakes, dry fruits and fresh bakery items.</p>
+    </div>
+    <div class="cats-grid" id="homeCatsGrid"></div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Our Bestsellers</span>
+      <h2 class="section-title">Most Loved Items</h2>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="products.html" class="btn-primary">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner">
+  <div class="promo-content">
+    <div class="promo-left">
+      <h2>Grand Festival Offer!</h2>
+      <p>Use code below and get <strong>15% off</strong> on sweets, cakes, drinks and bakery orders above ₹800</p>
+      <div class="promo-code">ALEKHYA15</div>
+    </div>
+    <div class="promo-right">
+      <img src="assets/products/festival-gift-box.jpg" alt="Sweets">
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Why Choose Us</span>
+      <h2 class="section-title">The Alekhya Difference</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feat-icon">🧈</div><h3>Quality Ingredients</h3><p>Pure ghee sweets, fresh dairy, bakery staples and dry fruits are selected with care every day.</p></div>
+      <div class="feature-card"><div class="feat-icon">🌿</div><h3>Fresh Daily</h3><p>All items are made fresh every single day. No preservatives, no artificial flavors — ever.</p></div>
+      <div class="feature-card"><div class="feat-icon">🚀</div><h3>Fast Delivery</h3><p>Same-day delivery across Nellore. Your sweets arrive fresh, safe and on time.</p></div>
+      <div class="feature-card"><div class="feat-icon">🎂</div><h3>Custom Orders</h3><p>Weddings, birthdays, festivals — we craft custom sweet boxes for every occasion.</p></div>
+      <div class="feature-card"><div class="feat-icon">💳</div><h3>Easy Payments</h3><p>Pay via UPI, cards, net banking, or cash on delivery. Secure & hassle-free checkout.</p></div>
+      <div class="feature-card"><div class="feat-icon">🔄</div><h3>Easy Returns</h3><p>Not satisfied? We offer easy returns and replacements within 24 hours of delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Customer Reviews</span>
+      <h2 class="section-title">What People Say</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="review-stars">⭐⭐⭐⭐⭐</div><p class="review-text">"Absolutely delicious! The bobbatlu and sunnundalu are just like my grandmother used to make. Taken sweets to Dubai and everyone loved them!"</p><div class="reviewer"><div class="reviewer-av" style="background:#C8922A">R</div><div><strong>Ravi Kumar</strong><span>Nellore</span></div></div></div>
+      <div class="review-card"><div class="review-stars">⭐⭐⭐⭐⭐</div><p class="review-text">"Best bakery in Nellore! Birthday cake was super fresh and tasty. Staff is very helpful. Will definitely order again for my son's party."</p><div class="reviewer"><div class="reviewer-av" style="background:#C45AB3">P</div><div><strong>Priya Lakshmi</strong><span>Nellore</span></div></div></div>
+      <div class="review-card"><div class="review-stars">⭐⭐⭐⭐⭐</div><p class="review-text">"Dal mixture is a must try! The ghee fragrance tells you it's authentic. Have been buying from here since it was opened, some 10 years ago!"</p><div class="reviewer"><div class="reviewer-av" style="background:#2D6A3F">S</div><div><strong>Suresh Reddy</strong><span>Nellore</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><div class="logo-icon">🪔</div><div class="logo-text"><span class="logo-name" style="color:white">Alekhya</span><span class="logo-sub" style="color:#F5D98B">Ghee Sweets & Bakery</span></div></div>
+        <p class="footer-desc">Nellore's most trusted sweet shop since 2014. Pure ghee, fresh ingredients, and the warmth of tradition in every bite.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">📸</a>
+          <a href="https://wa.me/918555086222" class="social-btn">💬</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Shop All</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Categories</div>
+        <ul class="footer-links">
+          <li><a href="products.html?cat=ghee">Ghee Sweets</a></li>
+          <li><a href="products.html?cat=traditional">Traditional</a></li>
+          <li><a href="products.html?cat=coolcake">Cool Cakes</a></li>
+          <li><a href="products.html?cat=icecream">Ice Creams</a></li>
+          <li><a href="products.html?cat=shakes">Milk Shakes</a></li>
+          <li><a href="products.html?cat=drinks">Cool Drinks</a></li>
+          <li><a href="products.html?cat=bakery">Bakery Items</a></li>
+          <li><a href="products.html?cat=savory">Savories</a></li>
+          <li><a href="products.html?cat=gift">Gift Boxes</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact-item">📍 Poole Bomma, Mini Bypass Road, Venkatramapuram, Srinivasa Agraharam, Ramamurthy Nagar, Nellore, Andhra Pradesh 524001</div>
+        <div class="footer-contact-item">📞 085550 86222</div>
+        <div class="footer-contact-item">📧 orders@alekhyasweets.com</div>
+        <div class="footer-contact-item">⏰ 7 AM – 10 PM, All Days</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Alekhya Ghee Sweets & Bakery. All rights reserved.</span>
+      <span>Made with 🧈 & ❤️ in Nellore, Andhra Pradesh</span>
+    </div>
+  </div>
+</footer>
+
+<div class="notif" id="notif"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  updateHeaderCounts();
+  renderCategoryCards('homeCatsGrid');
+  renderFeaturedProducts();
+});
+function renderFeaturedProducts(){
+  const grid = document.getElementById('featuredGrid');
+  if(!grid) return;
+  const featured = products.filter(p=>p.featured).slice(0,12);
+  grid.innerHTML = featured.map(p=>productCard(p)).join('');
+}
+</script>
+</body>
+</html>
